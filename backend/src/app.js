@@ -1,9 +1,9 @@
-import express from 'express';
+import express from "express";
 
 const app = express(); // Create an instance of the Express application
 
-import userRoutes from './routes/users.routes.js'; // Import user routes
-import postRoutes from './routes/post.routes.js'; // Import post routes
+import userRoutes from "./routes/users.routes.js"; // Import user routes
+import postRoutes from "./routes/post.routes.js"; // Import post routes
 
 app.use(express.json()); // Middleware to parse JSON request bodies
 

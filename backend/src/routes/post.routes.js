@@ -1,5 +1,10 @@
-import {Router} from "express";
-import {createPost,getPosts,updatePost,deletePost} from "../controllers/post.controllers.js";
+import { Router } from "express";
+import {
+  createPost,
+  getPosts,
+  updatePost,
+  deletePost,
+} from "../controllers/post.controllers.js";
 
 const router = Router();
 

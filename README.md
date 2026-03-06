@@ -1,6 +1,7 @@
 # Learning Backend (Node.js + Express + MongoDB)
 
 This is a beginner-friendly backend project to learn:
+
 - REST API design with Express
 - MongoDB CRUD with Mongoose
 - Basic user auth flow (register/login/logout structure)
@@ -9,6 +10,7 @@ This is a beginner-friendly backend project to learn:
 ## Project Purpose
 
 The goal of this project is to practice building a real backend API from scratch and understand the full request lifecycle:
+
 1. Client sends request (Postman/Frontend)
 2. Express route matches the URL and HTTP method
 3. Controller validates input
@@ -18,11 +20,13 @@ The goal of this project is to practice building a real backend API from scratch
 ## Current Features
 
 - User APIs
+
 1. Create user
 2. Login user
 3. Logout user (basic structure, token/session invalidation not added yet)
 
 - Post APIs
+
 1. Create post
 2. Get all posts
 3. Update post by id
@@ -57,23 +61,27 @@ backend/
 ## Setup for Beginners
 
 1. Clone the repo
+
 ```bash
 git clone https://github.com/KundanamRajeswara/learning_backend.git
 cd learning_backend
 ```
 
 2. Install dependencies
+
 ```bash
 npm install
 ```
 
 3. Create `.env` in project root
+
 ```env
 PORT=4000
 MONGODB_URI=your_mongodb_connection_string
 ```
 
 Important:
+
 - Replace `your_mongodb_connection_string` with your own value.
 - Do not commit real DB credentials to GitHub.
 
@@ -82,7 +90,7 @@ Important:
 This project connects to MongoDB using `MONGODB_URI` from `.env` inside [database.js](C:/Users/Kundanam/Desktop/learning_backend/backend/src/config/database.js) via:
 
 ```js
-mongoose.connect(process.env.MONGODB_URI)
+mongoose.connect(process.env.MONGODB_URI);
 ```
 
 ### Option 1: MongoDB Atlas (Recommended for beginners)
@@ -100,6 +108,7 @@ MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/<dbName>?retryWrit
 ```
 
 Important:
+
 - If password has special characters, URL-encode them.
 - Replace `<dbName>` with your database name.
 
@@ -115,11 +124,13 @@ MONGODB_URI=mongodb://127.0.0.1:27017/learning_backend
 ### Verify Connection
 
 Start server:
+
 ```bash
 npm run dev
 ```
 
 If successful, terminal prints a line like:
+
 ```text
 DB is connected <host>
 ```
@@ -127,16 +138,19 @@ DB is connected <host>
 ## Run the Project
 
 - Development mode (auto-restart with nodemon):
+
 ```bash
 npm run dev
 ```
 
 - Normal mode:
+
 ```bash
 npm start
 ```
 
 Server base URL:
+
 ```text
 http://localhost:4000
 ```
@@ -164,7 +178,9 @@ npm start
 ### User Routes
 
 1. `POST /api/v1/users/createuser`
+
 - Body:
+
 ```json
 {
   "username": "kundan",
@@ -174,7 +190,9 @@ npm start
 ```
 
 2. `POST /api/v1/users/login`
+
 - Body:
+
 ```json
 {
   "emailId": "kundan@example.com",
@@ -183,7 +201,9 @@ npm start
 ```
 
 3. `POST /api/v1/users/logout`
+
 - Body:
+
 ```json
 {
   "emailId": "kundan@example.com"
@@ -193,7 +213,9 @@ npm start
 ### Post Routes
 
 1. `POST /api/v1/posts/createpost`
+
 - Body:
+
 ```json
 {
   "title": "My first post",
@@ -205,7 +227,9 @@ npm start
 2. `GET /api/v1/posts/getposts`
 
 3. `PATCH /api/v1/posts/updatepost/:id`
+
 - Body (any field you want to change):
+
 ```json
 {
   "title": "Updated title"
@@ -256,22 +280,27 @@ curl -X DELETE http://localhost:4000/api/v1/posts/deletepost/POST_ID
 1. Client calls `PATCH /api/v1/posts/updatepost/:id`
 2. Route in `post.routes.js` maps to `updatePost`
 3. Controller checks:
+
 - Request body is not empty
 - `id` exists and is a valid Mongo ObjectId
 - Post exists
+
 4. MongoDB document is updated with `findByIdAndUpdate`
 5. JSON success response is sent
 
 ## Common Errors and Fixes
 
 1. `Cannot PATCH /...`
+
 - Route path or method mismatch. Verify method and endpoint exactly.
 
 2. `Internal server error`
+
 - Usually invalid/missing body, invalid id, or DB connection issue.
 - Check terminal logs and ensure `Content-Type: application/json`.
 
 3. DB connection fails
+
 - Verify `MONGODB_URI` is correct.
 - If Atlas is used, allow your IP in Network Access.
 
@@ -288,6 +317,7 @@ curl -X DELETE http://localhost:4000/api/v1/posts/deletepost/POST_ID
 
 - This project is intentionally simple for practice.
 - Next improvements can include:
+
 1. JWT authentication middleware
 2. Protected post routes
 3. Input validation with Joi/Zod
